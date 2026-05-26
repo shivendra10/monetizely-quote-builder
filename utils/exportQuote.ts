@@ -1,5 +1,5 @@
 import * as XLSX from "xlsx";
-import { saveAs } from "file-saver";
+
 
 export const exportQuoteToExcel =
   async (quoteData: any) => {
@@ -111,5 +111,15 @@ export const exportQuoteToExcel =
       }
     );
 
-    saveAs(blob, "final-quote.xlsx");
+    const url = window.URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "final-quote.xlsx";
+
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
   };
